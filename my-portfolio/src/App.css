@@ -1,0 +1,103 @@
+/* src/App.css */
+
+/* ─── App Shell ─────────────────────────────────────── */
+.app-wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: #07090f;
+  overflow-x: hidden;
+}
+
+/* ─── Section spacing rhythm ────────────────────────── */
+.app-wrapper > section {
+  position: relative;
+}
+
+/* ─── Section dividers (subtle gradient lines) ──────── */
+.app-wrapper > section + section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(99, 255, 196, 0.15) 30%,
+    rgba(99, 180, 255, 0.15) 70%,
+    transparent
+  );
+}
+
+/* ─── Scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #07090f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(99, 255, 196, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(99, 255, 196, 0.4);
+}
+
+/* ─── Selection color ───────────────────────────────── */
+::selection {
+  background: rgba(99, 255, 196, 0.2);
+  color: #63ffc4;
+}
+
+/* ─── Smooth scroll ─────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ─── Under Construction banner ────────────────────── */
+.app-wrapper > section:last-child {
+  padding: 4rem 2rem;
+  background: transparent;
+  border: 1px dashed rgba(99, 255, 196, 0.12);
+  margin: 0 48px 80px;
+  border-radius: 4px;
+  color: #fff;
+  text-align: center;
+  min-height: 40vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.app-wrapper > section:last-child h2 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(20px, 3vw, 28px);
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.6);
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.app-wrapper > section:last-child p {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: rgba(99, 255, 196, 0.5);
+  letter-spacing: 0.06em;
+  margin: 0;
+}
+
+/* ─── Responsive ────────────────────────────────────── */
+@media (max-width: 768px) {
+  .app-wrapper > section:last-child {
+    margin: 0 16px 48px;
+  }
+}
